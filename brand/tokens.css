@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Terracotta Paper — Video Brand Design Tokens
+   Formats: 16:9 (1920x1080) & 9:16 (1080x1920)
+   Aesthetic: Warm Minimalist / Human Documentary (Paper & Hairlines)
+   ========================================================================== */
+
+:root {
+  /* --- Color Palette (Warm, Organic — No #000000 or #FFFFFF) --- */
+  --color-ground: #F5F1E8;          /* Warm Paper canvas */
+  --color-ground-elevated: #ECE6D8; /* Warm Stone subtle surface */
+  --color-dark-plate: #1C1917;      /* Deep Espresso dark plate */
+
+  --color-ink: #1C1917;             /* Deep Espresso primary ink */
+  --color-ink-muted: #57514B;       /* Warm Umber secondary text */
+  --color-ink-light: #8A8178;       /* Warm Taupe archival metadata */
+  --color-ink-on-dark: #F5F1E8;     /* Warm Paper text over dark/scrim */
+
+  --color-accent: #C2593F;          /* Burnt Terracotta primary focal accent */
+  --color-accent-soft: rgba(194, 89, 63, 0.14);
+  --color-secondary: #5E6B52;       /* Muted Sage secondary accent */
+  --color-secondary-soft: rgba(94, 107, 82, 0.14);
+
+  --color-rule: rgba(28, 25, 23, 0.22);
+  --color-rule-strong: rgba(28, 25, 23, 0.72);
+  --color-scrim: rgba(28, 25, 23, 0.78);
+
+  --color-positive: #4F6B48;
+  --color-negative: #A63A2B;
+
+  /* --- Typography (All HyperFrames Native Bundled Families) --- */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* --- Paper & Hairlines Geometry (Zero Drop Shadows) --- */
+  --rule-width: 1.5px;
+  --radius-frame: 4px;
+  --radius-card: 4px;
+  --radius-scrim: 4px;
+  --radius-bar: 2px;
+  --shadow-none: none;
+
+  /* --- Safe-Area & Frame Spacing --- */
+  --pad-x-landscape: 6cqw;
+  --pad-y-landscape: 5.5cqw;
+  --pad-x-portrait: 8cqw;
+  --pad-y-portrait: 10cqw;
+  --caption-bottom-16x9: 96px;
+  --caption-bottom-9x16: 672px;
+
+  /* --- Split-Personality Motion Tokens --- */
+  --dur-enter-16x9: 0.55s;
+  --dur-exit-16x9: 0.30s;
+  --dur-enter-9x16: 0.30s;
+  --dur-exit-9x16: 0.15s;
+  --ease-editorial-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial-in: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+/* ==========================================================================
+   HyperFrames Root <html> Re-brandable Variables Snippet
+   Copy onto your composition's root <html> element:
+
+   <html data-composition-variables='[
+     {"id":"color-ground","type":"color","label":"Paper Background","default":"#F5F1E8"},
+     {"id":"color-ink","type":"color","label":"Espresso Ink","default":"#1C1917"},
+     {"id":"color-accent","type":"color","label":"Terracotta Accent","default":"#C2593F"},
+     {"id":"color-secondary","type":"color","label":"Muted Sage","default":"#5E6B52"},
+     {"id":"font-display","type":"string","label":"Display Font","default":"Playfair Display"},
+     {"id":"font-body","type":"string","label":"Body Font","default":"Inter"},
+     {"id":"font-mono","type":"string","label":"Mono Font","default":"IBM Plex Mono"}
+   ]'>
+   ========================================================================== */

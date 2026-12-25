@@ -26,6 +26,7 @@ If `brand/about_me/` is empty, run the `about-me` skill before any strategy, scr
 | Write or fix a script | `script` |
 | Study a batch of reels or videos | `study` |
 | Why did this one video work | `video-breakdown` |
+| Edit a talking-head documentary essay (pacing, zooms, overlays, SFX) | `nilsglennediting` |
 
 ## Folders
 ```

@@ -1,0 +1,228 @@
+<!-- =========================================================================
+     nilsglennediting — HyperFrames + GSAP Reference Component Snippets
+     Styled with Terracotta Paper tokens (frame.md / brand/tokens.css).
+     Copy individual <template> patterns into compositions/*.html.
+     Never mount this file directly; it is a reference library.
+     ========================================================================= -->
+
+<!-- 0. ROOT COMPOSITION VARIABLES (put on root index.html <html>) -->
+<!--
+<html data-composition-variables='[
+  {"id":"color-ground","type":"color","label":"Paper Background","default":"#F5F1E8"},
+  {"id":"color-ink","type":"color","label":"Espresso Ink","default":"#1C1917"},
+  {"id":"color-accent","type":"color","label":"Terracotta Accent","default":"#C2593F"},
+  {"id":"color-secondary","type":"color","label":"Muted Sage","default":"#5E6B52"},
+  {"id":"color-gold","type":"color","label":"Quote Highlight Gold","default":"#E5A93B"},
+  {"id":"color-cyan","type":"color","label":"Quote Highlight Cyan","default":"#5CA8C4"},
+  {"id":"font-display","type":"string","label":"Display Font","default":"Playfair Display"},
+  {"id":"font-body","type":"string","label":"Body Font","default":"Inter"},
+  {"id":"font-mono","type":"string","label":"Mono Font","default":"IBM Plex Mono"}
+]'>
+-->
+
+
+<!-- =========================================================================
+     BEAT 1: TALKING-HEAD 1.175x HARD PUNCH-IN ZOOM (SILENT HARD CUT)
+     Tween the inner wrapper (never the timed .clip or <video> itself).
+     ========================================================================= -->
+<template id="ref-punch-in">
+  <style>
+    #root { width: 1920px; height: 1080px; overflow: hidden; background: #1C1917; position: relative; }
+    .aroll-wrap { width: 100%; height: 100%; transform-origin: 50% 42%; will-change: transform; }
+    .aroll-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  </style>
+  <div id="root">
+    <div id="aroll-camera" class="aroll-wrap">
+      <video id="host-video" class="clip" data-start="0" data-duration="60" data-has-audio="true" src="assets/aroll.mp4"></video>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Hard-cut punch-in to 1.175x at 12.40s (key thesis line), snap back to 1.00x at 21.80s
+    tl.set("#aroll-camera", { scale: 1.00 }, 0);
+    tl.set("#aroll-camera", { scale: 1.175 }, 12.40);
+    tl.set("#aroll-camera", { scale: 1.00 }, 21.80);
+    window.__timelines["aroll-scene"] = tl;
+  </script>
+</template>
+
+
+<!-- =========================================================================
+     BEAT 2: LEFT-THIRD ARTIFACT PiP OVERLAY (NEVER COVERS FACE OR MIC)
+     ========================================================================= -->
+<template id="ref-left-pip">
+  <style>
+    #root { width: 1920px; height: 1080px; position: relative; pointer-events: none; }
+    .pip-card {
+      position: absolute;
+      left: 110px;       /* ~5.7% inside 90% action-safe */
+      top: 160px;
+      width: 520px;      /* Left third only; host sits center/right */
+      background: var(--color-ground, #F5F1E8);
+      border: 1.5px solid rgba(28, 25, 23, 0.28);
+      border-radius: 4px;
+      padding: 16px 16px 40px 16px;
+      opacity: 0;
+    }
+    .pip-card img { width: 100%; height: auto; display: block; border-radius: 2px; border: 1px solid rgba(28,25,23,0.18); }
+    .pip-caption {
+      position: absolute; bottom: 12px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between;
+      font-family: var(--font-mono, "IBM Plex Mono"), monospace;
+      font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #57514B;
+    }
+    .pip-year { color: var(--color-accent, #C2593F); }
+  </style>
+  <div id="root">
+    <div id="pip-artifact-1" class="pip-card">
+      <img src="assets/artifact_01.jpg" alt="Archival artifact" />
+      <div class="pip-caption"><span>FIG. 01 · QUMRAN JAR</span><span class="pip-year">1947</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Enter (0.40s calm editorial), hold 4.5s, exit (0.24s)
+    tl.fromTo("#pip-artifact-1",
+      { opacity: 0, y: 16, scale: 0.98 },
+      { opacity: 1, y: 0, scale: 1.0, duration: 0.40, ease: "power3.out" }, 0.0);
+    tl.to("#pip-artifact-1",
+      { opacity: 0, y: -10, duration: 0.24, ease: "power2.in" }, 4.90);
+    window.__timelines["overlay-pip"] = tl;
+  </script>
+</template>
+
+
+<!-- =========================================================================
+     BEAT 3: DARK-SCRIM SIDE-BY-SIDE PARALLEL QUOTE PLATE
+     Models the QuW4qVQPPoo Obadiah vs Isaiah color-coded parallel comparison.
+     ========================================================================= -->
+<template id="ref-quote-compare">
+  <style>
+    #root { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #1C1917; }
+    .art-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: center; }
+    .scrim { position: absolute; inset: 0; background: rgba(33, 21, 12, 0.72); }
+    .compare-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      padding: 130px 150px; height: 100%; box-sizing: border-box; align-items: center;
+    }
+    .col-hdr {
+      font-family: var(--font-mono, "IBM Plex Mono"), monospace;
+      font-size: 24px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--color-gold, #E5A93B);
+      padding-bottom: 14px; margin-bottom: 24px;
+      border-bottom: 1.5px solid rgba(245, 241, 232, 0.28);
+    }
+    .quote-body {
+      font-family: var(--font-body, "Inter"), sans-serif;
+      font-size: 32px; font-weight: 700; line-height: 1.42;
+      color: #F5F1E8;
+      text-shadow: 0 2px 12px rgba(28, 25, 23, 0.75);
+    }
+    .hl { transition: none; border-radius: 3px; padding: 0 4px; }
+    .cite {
+      margin-top: 20px;
+      font-family: var(--font-mono, "IBM Plex Mono"), monospace;
+      font-size: 19px; letter-spacing: 0.06em; text-transform: uppercase; color: #ECE6D8; opacity: 0.8;
+    }
+  </style>
+  <div id="root">
+    <img id="bg-painting" class="art-bg" src="assets/classical_painting.jpg" alt="" />
+    <div class="scrim"></div>
+    <div class="compare-grid">
+      <div id="col-left">
+        <div class="col-hdr">SOURCE A · TEXT 1</div>
+        <div class="quote-body">
+          “The pride of your heart has deceived you, <span class="hl hl-cyan">you who live in the clefts of the rock</span>...
+          <span class="hl hl-gold">though you soar aloft like the eagle</span>, <span class="hl hl-terra">from there I will bring you down</span>.”
+        </div>
+        <div class="cite">PRIMARY CITATION A</div>
+      </div>
+      <div id="col-right">
+        <div class="col-hdr">SOURCE B · TEXT 2</div>
+        <div class="quote-body">
+          “You said in your heart, <span class="hl hl-gold">‘I will ascend above the stars of God’</span>...
+          <span class="hl hl-cyan">on the mount of assembly in the far north</span>...
+          <span class="hl hl-terra">but you are brought down to Sheol</span>.”
+        </div>
+        <div class="cite">PRIMARY CITATION B</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Slow archival drift on background painting
+    tl.fromTo("#bg-painting", { scale: 1.00 }, { scale: 1.045, duration: 10.0, ease: "none" }, 0);
+    // Columns enter staggered
+    tl.from("#col-left",  { opacity: 0, y: 18, duration: 0.50, ease: "power3.out" }, 0.15);
+    tl.from("#col-right", { opacity: 0, y: 18, duration: 0.50, ease: "power3.out" }, 0.45);
+    // Color-coded parallel highlights timed to spoken anchor words
+    tl.to(".hl-cyan",  { color: "#5CA8C4", duration: 0.25, ease: "power2.out" }, 2.20);
+    tl.to(".hl-gold",  { color: "#E5A93B", duration: 0.25, ease: "power2.out" }, 4.60);
+    tl.to(".hl-terra", { color: "#C2593F", duration: 0.25, ease: "power2.out" }, 7.10);
+    window.__timelines["quote-compare"] = tl;
+  </script>
+</template>
+
+
+<!-- =========================================================================
+     BEAT 4: ANNOTATED HISTORICAL MAP WITH DRAWN TERRACOTTA OVAL
+     ========================================================================= -->
+<template id="ref-map-callout">
+  <style>
+    #root { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #F5F1E8; }
+    .map-stage { position: relative; width: 100%; height: 100%; transform-origin: 55% 48%; }
+    .map-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  </style>
+  <div id="root">
+    <div id="map-cam" class="map-stage">
+      <img src="assets/ancient_map.jpg" alt="" />
+      <svg class="map-svg" viewBox="0 0 1920 1080">
+        <ellipse id="map-ring" cx="1060" cy="480" rx="230" ry="125"
+                 fill="rgba(194,89,63,0.10)" stroke="#C2593F" stroke-width="6"
+                 stroke-dasharray="1160" stroke-dashoffset="1160" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#map-cam", { scale: 1.00 }, { scale: 1.06, duration: 6.5, ease: "power1.inOut" }, 0);
+    // Sync chalk/pen stroke SFX 1 frame after 0.80s
+    tl.to("#map-ring", { attr: { "stroke-dashoffset": 0 }, duration: 0.65, ease: "power2.out" }, 0.80);
+    window.__timelines["map-scene"] = tl;
+  </script>
+</template>
+
+
+<!-- =========================================================================
+     BEAT 5: MINIMALIST ON-CAMERA TERM DEFINITION CALLOUT (UNBOXED)
+     Models DGHD9sApZ34 ("gibbor: mighty one" / "marad: rebel, revolt").
+     ========================================================================= -->
+<template id="ref-term-callout">
+  <style>
+    #root { width: 1920px; height: 1080px; position: relative; pointer-events: none; }
+    .term-line {
+      position: absolute;
+      left: 50%; bottom: 210px; transform: translateX(-50%);
+      font-family: var(--font-body, "Inter"), sans-serif;
+      font-size: 46px; font-weight: 700; letter-spacing: -0.01em;
+      color: #F5F1E8;
+      text-shadow: 0 3px 16px rgba(28, 25, 23, 0.92), 0 1px 4px rgba(28, 25, 23, 0.95);
+      white-space: nowrap; opacity: 0;
+    }
+    .term-word { color: #E5A93B; }
+  </style>
+  <div id="root">
+    <div id="term-def" class="term-line">
+      <span class="term-word">gibbor:</span> mighty one
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#term-def", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" }, 0.0);
+    tl.to("#term-def", { opacity: 0, y: -6, duration: 0.20, ease: "power2.in" }, 3.80);
+    window.__timelines["term-callout"] = tl;
+  </script>
+</template>
