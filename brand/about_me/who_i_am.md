@@ -8,7 +8,8 @@
 - **Visual identity**: Warm Minimalist / Human Documentary ("Terracotta Paper" system — see `frame.md` and `brand/design-system.md`).
 
 ## Goals & Audience
-- **Channel name / handle**: `(unconfirmed — run about-me skill when ready)`
-- **Core niche & ideal viewer**: `(unconfirmed — run about-me & bullseye skills when ready)`
+- **Channel name / handle**: **The Bookish Breakdown** (`https://www.youtube.com/@TheBookishBreakdown`)
+- **Channel snapshot (2026-12-26)**: 256 subscribers, 7 public long-form videos (plus Obadiah newly posted/scheduled). Top performers: *What the Garden of Eden Actually Was (And It's Not What You Think)* (4.8K views, 20:42) and *The Christmas Story Hides Something You Were Never Told* [Migdal Eder] (775 views in 1 day, 33:48).
+- **Core niche & ideal viewer**: Scholarly biblical history, Second Temple / Ancient Near Eastern context, and hidden-text documentary essays (run `about-me` & `bullseye` skills to refine rings/avatar when ready).
 - **Current subscriber / upload target**: `(unconfirmed)`
 - **Current workflow bottlenecks**: `(unconfirmed)`
